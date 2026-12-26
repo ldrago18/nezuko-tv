@@ -57,7 +57,7 @@
   let dockAlpha = NMR.storage.getDockAlpha(); // default 22%
   let mastheadGlow = Math.max(0, Math.min(100, Number(NMR.storage.getStr("mastheadGlow", "65"))));
   if (!Number.isFinite(mastheadGlow)) mastheadGlow = 65;
-  let wallpaper = NMR.storage.getStr("wallpaper", "classic");
+  let wallpaper = NMR.storage.getStr("wallpaper", "classic") === "veranda" ? "classic" : "veranda";
   let vizStyle = NMR.storage.getStr("vizStyle", "silk");
   if (!STYLE_LABELS[vizStyle]) vizStyle = "silk";
 
