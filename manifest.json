@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "चिमणी · नेझुको TELEVISION & Radio",
+  "short_name": "चिमणी Radio",
+  "description": "चिमणी Midnight Radio & नेझुको TELEVISION — Your Little Window to Another World. Vintage walnut CRT television, cartoons, anime, sitcoms, music & dancing kittens.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A0C12",
+  "theme_color": "#0A0C12",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>चिमणी · नेझुको TELEVISION &amp; Midnight Radio</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="चिमणी Radio">
+  <meta name="theme-color" content="#0A0C12">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="चिमणी — Midnight Radio &amp; नेझुको TELEVISION: Your Little Window to Another World. Vintage walnut CRT television with cartoons, anime, sitcoms, music &amp; dancing kittens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Rozha+One&family=Noto+Serif+Devanagari:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="film-grade zoom-on no-lace">
+
+  <div id="stage" class="stage" aria-hidden="true"><div class="scene-img"></div></div>
+    <!-- Dedicated Full-Screen TV Mode Environment (Cozy Japanese Midnight Room) -->
+  <div id="tvRoomStage" class="tv-room-stage" aria-hidden="true">
+    <div class="tv-room-bg"></div>
+    <div class="tv-lantern-glow"></div>
+    <div class="tv-wall-bounce"></div>
+    <canvas id="tvDustCanvas"></canvas>
+    <div class="tv-room-vignette"></div>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+  
+  <div class="edge-scrim" aria-hidden="true"></div>
+  <div id="lightningFlash" class="lightning-flash" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <canvas id="burstCanvas" aria-hidden="true"></canvas>
+
+  <div id="ytHost" class="yt-host"><div id="ytPlayer"></div></div>
+
+  <!-- Root-level CRT Overlay Layer (sits above live YouTube video!) -->
+  <div id="tvOverlayLayer" class="tv-overlay-layer" aria-hidden="true">
+    <canvas id="tvStaticCanvas" width="160" height="100"></canvas>
+    <div class="tv-scanlines"></div>
+    <div class="tv-glass-sheen"></div>
+    <div id="tvOsd" class="tv-osd">CH 01</div>
+  </div>
+
+  <!-- Plane 1: Clock Left · Install + Radio|TV Right (Natural right-hand thumb!) -->
+  <nav class="top-rail" aria-label="Primary controls">
+    <div class="top-rail-left">
+      <div class="live-clock-wrap tabular" aria-live="off">
+        <span class="clock-dot" aria-hidden="true"></span>
+        <span id="clockHm" class="clock-hm">03:13</span>
+        <span id="clockSec" class="clock-sec">24</span>
+      </div>
+      <button id="miniBrandBtn" class="mini-brand" type="button" title="चिमणी · Midnight Radio note &amp; settings" aria-label="चिमणी note and settings"><span class="mini-star-aura" aria-hidden="true"></span><span class="mini-star-tw" aria-hidden="true">✦</span><span class="mini-brand-txt">चिमणी</span></button>
+    </div>
+
+    <div class="top-rail-right">
+      <button id="railInstallBtn" class="rail-install-btn" type="button" title="Install app to home screen" aria-label="Install app">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span class="inst-lbl">Install</span>
+      </button>
+      <div id="segSwitch" class="seg-switch" data-mode="radio" role="group" aria-label="View mode">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button id="segRadio" class="seg-btn" type="button" aria-pressed="true">Radio</button>
+        <button id="segTv" class="seg-btn" type="button" aria-pressed="false">TV</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Plane 2: Centered Devanagari चिमणी with Pulsating Star Glow & Twinkling Sparkles -->
+  <button id="brandMasthead" class="hero-masthead" type="button" title="Open midnight note &amp; settings">
+    <span class="star-aura" aria-hidden="true"></span>
+    <span class="star-twinkle st-1" aria-hidden="true">✦</span>
+    <span class="star-twinkle st-2" aria-hidden="true">✧</span>
+    <span class="star-twinkle st-3" aria-hidden="true">✦</span>
+    <span class="star-twinkle st-4" aria-hidden="true">·</span>
+    <span id="heroEyebrow" class="hero-eyebrow">रात्रीचा रेडिओ · 89.4 MHz</span>
+    <span class="hero-deva">चिमणी</span>
+    <span class="hero-rule" aria-hidden="true"><i></i>☾<i class="r"></i></span>
+    <span class="hero-sub">नेझुको · Midnight Radio</span>
+  </button>
+
+  <!-- Fixed Nostalgic Wooden CRT Television -->
+  <section class="tv-stage" aria-label="Vintage Wooden CRT Television">
+    <div class="wood-tv-unit">
+      <div class="wood-tv-cabinet">
+        <!-- Tiny Dancing Kitten Trio perched right on TOP of the wooden CRT TV! -->
+        <button id="tvTrio" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+        <div class="lace-cloth" aria-hidden="true"></div>
+        <div class="lace-drape left" aria-hidden="true"></div>
+        <div class="lace-drape right" aria-hidden="true"></div>
+
+        <div class="crt-silver-frame">
+          <div id="tvScreen" class="tv-screen">
+            <div class="tv-screen-inner">
+              <div class="tv-fallback-art"></div>
+
+              <!-- Dedicated नेझुको TELEVISION CRT Standby / Welcome Splash -->
+              <div id="tvStandbySplash" class="tv-standby-splash">
+                <img class="tv-splash-img" src="assets/tv-splash.webp" alt="Nezuko, Chimani the sparrow, and the black wolf beneath the full moon">
+                <div id="tvStandbyCta" class="tv-standby-cta" hidden>
+                  <button id="tvSplashWatchBtn" class="tv-splash-btn is-primary" type="button">Watch TV</button>
+                  <button id="tvSplashGuideBtn" class="tv-splash-btn" type="button">TV Guide</button>
+                </div>
+                <div id="tvStandbyOffBadge" class="tv-standby-off-badge" hidden>STANDBY · PRESS POWER</div>
+              </div>
+
+              <!-- Independent YouTube IFrame API TV Programme Target -->
+              <div id="tvProgramFrame" class="tv-program-frame" hidden>
+                <div id="tvProgramPlayer"></div>
+              </div>
+
+              <!-- Retro Broadcast Signal Unavailable / Error Fallback Slate -->
+              <div id="tvSignalSlate" class="tv-signal-slate" hidden role="alert">
+                <span class="sig-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span id="tvSignalCode" class="sig-kicker">NO SIGNAL</span>
+                <h3 id="tvSignalTitle">Programme Unavailable</h3>
+                <p id="tvSignalMsg">Embedded playback may be restricted by the publisher or region (India).</p>
+                <div class="sig-actions">
+                  <button id="tvSignalNextBtn" class="sig-btn is-primary" type="button">Next Programme</button>
+                  <a id="tvSignalYtLink" class="sig-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+                  <button id="tvSignalGuideBtn" class="sig-btn" type="button">TV Guide</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="wood-panel" aria-label="TV controls">
+          <div class="wood-panel-top">
+            <div class="wood-dial-block">
+              <div class="wood-ctrl-label">
+                <span>Channel</span>
+                <span class="tv-led" aria-hidden="true"></span>
+              </div>
+              <div class="vintage-dial-ring" aria-hidden="true"><div id="tvChDialBar" class="dial-bar"></div></div>
+              <div class="tv-ch-rocker" role="group" aria-label="Channel rocker">
+                <button id="tvChDown" class="rocker-btn" type="button" aria-label="Channel down">−</button>
+                <span id="tvChMid" class="rocker-mid tabular">CH 01</span>
+                <button id="tvChUp" class="rocker-btn" type="button" aria-label="Channel up">+</button>
+              </div>
+            </div>
+
+            <div class="wood-dial-block">
+              <div class="wood-ctrl-label">
+                <span>Volume</span>
+                <span id="tvVolRead" class="tv-vol-read tabular">80%</span>
+              </div>
+              <div class="vintage-dial-ring" aria-hidden="true"><div id="tvVolDialBar" class="dial-bar"></div></div>
+              <div class="tv-vol-strip" aria-label="TV volume">
+                <button id="tvVolDown" class="vol-step" type="button" aria-label="Volume down">−</button>
+                <input id="tvVolSlider" class="tv-vol-range" type="range" min="0" max="100" value="80" aria-label="TV volume slider">
+                <button id="tvVolUp" class="vol-step" type="button" aria-label="Volume up">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tv-keys-grid">
+            <button id="tvKeyPwr" class="tv-key is-pwr" type="button">Power</button>
+            <button id="tvKeyPlay" class="tv-key" type="button">Play</button>
+            <button id="tvKeyVid" class="tv-key is-on" type="button">Vid</button>
+            <button id="tvKeyCrt" class="tv-key is-on" type="button">CRT</button>
+            <button id="tvKeyDim" class="tv-key" type="button">Dim</button>
+            <button id="tvKeyMenu" class="tv-key" type="button">Guide</button>
+          </div>
+
+          <div class="wood-louvers" aria-hidden="true"></div>
+        </aside>
+        <!-- Integrated Vintage Cabinet Lower Apron: Amber Power LED + Engraved Brass Nameplate -->
+        <div class="tv-cabinet-apron">
+          <span class="tv-pilot-wrap" aria-hidden="true"><i id="tvPilotLed" class="tv-pilot-led"></i></span>
+          <span class="tv-brass-plaque" aria-hidden="true">
+            <span class="plaque-paw">✦</span>
+            <span class="plaque-text">नेझुको <em>Television</em></span>
+            <span class="plaque-paw">✦</span>
+          </span>
+          <a class="tv-retro-round" href="https://90s.myretrotvs.com/" target="_blank" rel="noopener noreferrer" aria-label="Open 90s Retro Cartoons"><span class="retro-90s-label">90s</span></a>
+        </div>
+      </div>
+      <div class="wood-stool-top" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Plane 3: Symmetrical Glowing Yellow-Lit Radio Playbar -->
+  <div class="dock-wrap">
+    <footer id="glassDock" class="radio-playbar" aria-label="Radio Player">
+      <!-- Slim Yellow Incandescent Analog Dial -->
+      <div id="dockTuner" class="dock-tuner" title="Slide to tune station">
+        <div class="tuner-rail">
+          <div class="tuner-ticks"></div>
+          <div id="dockTunerPips" class="tuner-pips"></div>
+          <div id="dockTunerNeedle" class="tuner-needle"></div>
+        </div>
+        <span class="tuner-freq-pocket tabular"><span class="on-air" aria-hidden="true"></span><span id="dockTunerFreq">89.4</span></span>
+      </div>
+
+      <!-- Row 1: Spinning Art (Left) · Song Title/Artist · Heart + Dancing Cat (Right) -->
+      <div class="dock-row-top">
+        <div class="dial-lens"><img id="artThumb" class="art-thumb" src="assets/art.jpg" alt="Song cover"></div>
+        <button id="nowMeta" class="now-meta is-tappable" type="button" title="View songs in this section" aria-label="View songs in playing section">
+          <span id="nowTitle" class="now-title" aria-live="polite">Midnight Session</span>
+          <span id="nowSub" class="now-sub">Tap play to listen</span>
+        </button>
+        <div class="now-right-pair">
+          <button id="heartBtn" class="icon-ctl heart" type="button" aria-pressed="false" aria-label="Save to liked">
+            <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Full-Width Seek Bar with subtle silk waveform tucked behind -->
+      <div class="seek-wrap">
+        <canvas id="dockWave" aria-hidden="true"></canvas>
+        <div class="seek-row tabular">
+          <span id="timeCur">0:00</span>
+          <div id="seekTrack" class="seek-track" style="--pct:0%">
+            <div class="seek-bg"><div class="seek-fill"></div></div>
+            <div class="seek-knob"></div>
+            <input id="seekSlider" type="range" min="0" max="1000" value="0" aria-label="Song progress">
+          </div>
+          <span id="timeDur">0:00</span>
+        </div>
+      </div>
+
+      <!-- Row 3: DEAD-CENTER Transport [Shuffle]  [Prev][Play][Next]  [Mute] -->
+      <div class="transport-row">
+        <div class="transport-side-l">
+          <button id="shuffleDockBtn" class="icon-ctl is-glow-side" type="button" aria-pressed="false" title="Toggle shuffle" aria-label="Shuffle">
+            <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          </button>
+        </div>
+
+        <div class="transport-center">
+          <button id="prevBtn" class="icon-ctl" type="button" aria-label="Previous song">
+            <svg viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16zM5 19V5"/></svg>
+          </button>
+          <button id="playBtn" class="play-pill" type="button" aria-label="Play"></button>
+          <button id="nextBtn" class="icon-ctl" type="button" aria-label="Next song">
+            <svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4zM19 5v14"/></svg>
+          </button>
+        </div>
+
+        <div class="transport-side-r">
+          <button id="muteDockBtn" class="icon-ctl is-muted-btn" type="button" aria-pressed="false" title="Mute / Unmute" aria-label="Mute">
+            <svg id="muteIco" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 4: 4 Equal Spacious Glowing Backlit Switches (BIG & unmistakable!) -->
+      <div class="dock-action-grid">
+        <button id="openStationsBtn" class="hw-btn hw-stations" type="button" aria-pressed="false" title="Open songs from playing section">
+          <svg viewBox="0 0 24 24"><path d="M4 7h12M4 12h12M4 17h7m5-7v7a2 2 0 1 1-1.5-1.93V10l4-1v2.5"/></svg>
+          <span>Songs</span>
+        </button>
+
+        <button id="stormChip" class="hw-btn hw-rain radio-only-ctl" type="button" aria-pressed="false" title="Rain, dim sky &amp; lightning (R)">
+          <svg viewBox="0 0 24 24"><path d="M16 13v4m-4-2v4m-4-4v4M4 11a4 4 0 0 1 4-4h.2A5 5 0 0 1 18 8a3.5 3.5 0 0 1 1 6.8"/></svg>
+          <span>Rain</span>
+        </button>
+
+        <button id="openVizBtn" class="hw-btn hw-waves radio-only-ctl" type="button" aria-pressed="false" title="Fluid visualizer waves (V)">
+          <svg viewBox="0 0 24 24"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 4-3 5-1"/></svg>
+          <span>Waves</span>
+        </button>
+
+        <button id="tvChPrev" class="hw-btn hw-tv tv-only-ctl" type="button" aria-label="Previous channel"><span>CH −</span></button>
+        <button id="tvChNext" class="hw-btn hw-tv tv-only-ctl" type="button" aria-label="Next channel"><span>CH +</span></button>
+
+        <button id="openMoreBtn" class="hw-btn hw-more" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg>
+          <span>More</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- Dedicated Retro Broadcast Receiver Control Deck (Replaces Music Playbar ONLY in TV Mode!) -->
+  <div id="tvDeckWrap" class="tv-deck-wrap">
+    <footer id="tvDeck" class="tv-deck" aria-label="नेझुको TELEVISION receiver controls">
+      <div class="tv-deck-readout">
+        <div class="tv-deck-ch-badge tabular">
+          <span id="tvDeckChNum">CH 01</span>
+          <span id="tvDeckStatusDot" class="tv-deck-dot" aria-hidden="true"></span>
+        </div>
+        <div class="tv-deck-info">
+          <div class="tv-deck-title-line">
+            <span id="tvDeckChName" class="tv-deck-ch-name">नेझुको Television</span>
+            <span id="tvDeckBadge" class="tv-deck-badge">Standby</span>
+          </div>
+          <div id="tvDeckNow" class="tv-deck-now">Your Little Window to Another World.</div>
+          <div id="tvDeckNext" class="tv-deck-next">Press Watch or open TV Guide to tune in</div>
+        </div>
+        <button id="tvDeckFavBtn" class="tv-fav-btn" type="button" aria-pressed="false" title="Favourite channel (F)" aria-label="Favourite this channel">★</button>
+      </div>
+
+      <div id="tvDeckProgTrack" class="tv-deck-prog-track" title="Programme progress">
+        <div id="tvDeckProgFill" class="tv-deck-prog-fill"></div>
+        <input id="tvDeckSeek" type="range" min="0" max="1000" value="0" aria-label="Programme seek">
+      </div>
+
+      <div class="tv-deck-controls">
+        <button id="tvDeckPwrBtn" class="td-btn is-pwr" type="button" aria-label="TV Power">
+          <svg viewBox="0 0 24 24"><path d="M12 3v9m5.6-6.6a8 8 0 1 1-11.2 0"/></svg>
+          <span>Power</span>
+        </button>
+
+        <button id="tvDeckChPrev" class="td-btn" type="button" aria-label="Previous channel">
+          <span>CH −</span>
+        </button>
+
+        <button id="tvDeckEpPrev" class="td-btn td-ep" type="button" title="Previous episode" aria-label="Previous episode">
+          <svg viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16zM5 19V5"/></svg>
+        </button>
+
+        <button id="tvDeckPlayBtn" class="td-btn is-play" type="button" aria-label="Play TV"></button>
+
+        <button id="tvDeckEpNext" class="td-btn td-ep" type="button" title="Next episode" aria-label="Next episode">
+          <svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4zM19 5v14"/></svg>
+        </button>
+
+        <button id="tvDeckChNext" class="td-btn" type="button" aria-label="Next channel">
+          <span>CH +</span>
+        </button>
+
+        <button id="tvDeckSurfBtn" class="td-btn is-surf" type="button" title="Surprise Me / Random Replay (J)" aria-label="Random channel surf">
+          <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span>Surf</span>
+        </button>
+
+        <div class="td-vol-wrap">
+          <button id="tvDeckMuteBtn" class="td-vol-mute" type="button" aria-pressed="false" title="Mute TV (M)" aria-label="Mute TV">
+            <svg id="tvDeckMuteIco" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+          <input id="tvDeckVolSlider" class="td-vol-slider" type="range" min="0" max="100" value="80" aria-label="TV deck volume">
+        </div>
+
+        <button id="tvDeckGuideBtn" class="td-btn is-guide" type="button" title="Open TV Guide (G)" aria-label="Open TV Guide">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Guide</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Tiny Dancing Kitten Trio perched flush on the Radio Playbar rim -->
+  <button id="playbarTrio" class="dancing-trio playbar-trio" type="button" title="Dancing kittens — tap for slow-motion stars!" aria-label="Dancing kittens on playbar">
+    <span class="trio-shadow" aria-hidden="true"></span>
+    <span class="trio-ripple" aria-hidden="true"></span>
+    <span id="playbarTrioMedia" class="trio-media"><img src="assets/trio-idle.webp" alt=""></span>
+  </button>
+
+  <!-- Minimal Floating Visualizer Pill -->
+  <div class="viz-pill" aria-label="Visualizer controls">
+    <img id="vizThumb" class="viz-pill-thumb" src="assets/art.jpg" alt="">
+    <span id="vizTitle" class="viz-pill-title">Midnight Session</span>
+    <button id="vizPlayBtn" class="viz-pill-act is-play" type="button" aria-label="Play"></button>
+    <button id="vizNextBtn" class="viz-pill-act" type="button" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4zM19 5v14"/></svg></button>
+    <button id="vizStyleBtn" class="viz-style-chip" type="button">Silk Waves</button>
+    <button id="vizExitBtn" class="viz-btn" type="button">Exit</button>
+  </div>
+
+  <!-- Frosted Bottom Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <aside id="sheet" class="sheet" aria-label="Stations and controls">
+    <div id="sheetHandleArea" class="sheet-handle-area" aria-hidden="true"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div class="sheet-tabs" role="tablist">
+        <span id="sheetTabThumb" class="sheet-tab-thumb" aria-hidden="true"></span>
+        <button id="tabBtn-songs" class="sheet-tab" type="button" role="tab" aria-selected="true">Songs</button>
+        <button id="tabBtn-search" class="sheet-tab" type="button" role="tab" aria-selected="false">Search</button>
+        <button id="tabBtn-more" class="sheet-tab" type="button" role="tab" aria-selected="false">More</button>
+      </div>
+      <button id="sheetCloseBtn" class="sheet-close" type="button" aria-label="Close panel">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="sheet-body">
+      <div id="pane-songs" class="tab-pane is-active" role="tabpanel">
+        <!-- Single Clean Station Context Header (NO duplicate FM bar, NO pill strip!) -->
+        <div class="songs-head-card">
+          <div class="songs-head-info">
+            <span id="songsChMeta" class="songs-ch-meta tabular">CH 01 · 89.4 MHz</span>
+            <h3 id="songsChTitle" class="songs-ch-title">90s Hindi</h3>
+          </div>
+          <button id="toggleStationPickerBtn" class="switch-station-btn" type="button" aria-expanded="false" aria-controls="stationPickerWrap">
+            <span id="switchBtnLabel">Switch</span>
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Station Grid (only opens when user taps Switch ▾!) -->
+        <div id="stationPickerWrap" class="station-picker-wrap" hidden>
+          <div id="stationGrid" class="station-grid"></div>
+        </div>
+
+        <!-- Subtle Back-to-Playing pill (only appears when peeking at a different station) -->
+        <button id="backToPlayingBtn" class="back-playing-pill" type="button" hidden>
+          <span class="bp-dot" aria-hidden="true"></span>
+          <span id="backToPlayingTxt">Back to playing</span>
+        </button>
+
+        <!-- Single Compact Action Row (zero duplicated buttons!) -->
+        <div id="tracksToolbar" class="pane-toolbar"></div>
+
+        <!-- Unified Track List (auto-scrolls active song into view!) -->
+        <ul id="tracksList" class="track-list"></ul>
+      </div>
+
+      <div id="pane-search" class="tab-pane" role="tabpanel">
+        <input id="searchInput" class="search-box" type="search" placeholder="Search song, singer, or station…">
+        <ul id="searchList" class="track-list"></ul>
+      </div>
+
+      <div id="pane-more" class="tab-pane" role="tabpanel">
+        <!-- Always-visible Install App Card -->
+        <div id="installCard" class="install-card">
+          <img src="assets/icon-192.png" alt="App icon">
+          <div class="install-card-txt">
+            <b>चिमणी · Midnight Radio</b>
+            <small id="installCardSub">Install to your home screen as an app</small>
+          </div>
+          <button id="installCardBtn" class="install-cta" type="button">Install</button>
+        </div>
+
+        <div class="note-card">
+          <div class="note-kicker">☾ Midnight Note</div>
+          <h3 id="dedicationTitle">For Maithali (चिमणी)</h3>
+          <p id="dedicationBody"></p>
+        </div>
+
+        
+
+        <div class="viz-picker-card">
+          <div class="viz-picker-top"><b>Dancing Cats</b><small>Tiny animated trio on the Radio playbar</small></div>
+          <div id="mascotSeg" class="viz-seg mascot-seg" data-mode="always" role="group" aria-label="Dancing cats mode">
+            <span id="mascotSegThumb" class="viz-seg-thumb" aria-hidden="true"></span>
+            <button id="ms-always" type="button" aria-pressed="true">Always</button>
+            <button id="ms-bumper" type="button" aria-pressed="false">On Tap</button>
+            <button id="ms-off" type="button" aria-pressed="false">Off</button>
+          </div>
+        </div>
+
+        <a class="retro-tv-card" href="https://90s.myretrotvs.com/" target="_blank" rel="noopener noreferrer">
+          <span class="retro-tv-icon" aria-hidden="true">📺</span>
+          <span class="retro-tv-copy"><b>90s Retro TV</b><small>Open a little window to the 90s</small></span>
+          <span class="retro-tv-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="viz-picker-card">
+          <div class="viz-picker-top"><b>Cat Tap Effect</b><small>Full-screen slow-motion spread</small></div>
+          <div id="burstSeg" class="viz-seg burst-seg" data-burst="stars" role="group" aria-label="Cat tap visual effect">
+            <span id="burstSegThumb" class="viz-seg-thumb" aria-hidden="true"></span>
+            <button id="bs-stars" type="button" aria-pressed="true">Stars</button>
+            <button id="bs-bubbles" type="button" aria-pressed="false">Bubbles</button>
+            <button id="bs-both" type="button" aria-pressed="false">Both</button>
+          </div>
+        </div>
+
+        <div class="viz-picker-card">
+          <div class="viz-picker-top"><b>Visualizer Style</b><small>Ambient flow by default</small></div>
+          <div id="vizSeg" class="viz-seg" data-style="silk" role="group" aria-label="Visualizer style">
+            <span id="vizSegThumb" class="viz-seg-thumb" aria-hidden="true"></span>
+            <button id="vs-silk" type="button" aria-pressed="true">Silk Waves</button>
+            <button id="vs-moon" type="button" aria-pressed="false">Moon Rings</button>
+            <button id="vs-horizon" type="button" aria-pressed="false">Horizon</button>
+          </div>
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-head"><b>Volume</b><small id="volReadLabel" class="tabular">80%</small></div>
+          <input id="volSlider" class="color-range" style="--c1:#F0C46C;--c2:#F4A6C1;--pct:80%" type="range" min="0" max="100" value="80" aria-label="Volume">
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-head"><b>चिमणी Star Glow</b><small id="glowReadLabel" class="tabular">65%</small></div>
+          <input id="mastheadGlowSlider" class="color-range" style="--c1:#F3C77D;--c2:#F4A6C1;--pct:65%" type="range" min="0" max="100" value="65" aria-label="Masthead glow intensity">
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-head"><b>Playbar Glass Opacity</b><small id="glassReadLabel" class="tabular">22% · Sweet Spot</small></div>
+          <input id="glassSlider" class="color-range" style="--c1:#6EE7A8;--c2:#F0C46C;--pct:40%" type="range" min="0" max="55" value="22" aria-label="Playbar transparency">
+        </div>
+
+        <div class="tile-grid">
+          <button id="tileRain" class="set-tile tc-rain" type="button" aria-pressed="false">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M16 13v5m-4-3v5m-4-5v5M4 11a4 4 0 0 1 4-4h.2A5 5 0 0 1 18 8a3.5 3.5 0 0 1 1 6.8"/></svg></span>
+            <span class="tile-txt"><b>Rain &amp; Dim</b><span>Storm audio + dim sky</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileLightning" class="set-tile tc-lightning" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <span class="tile-txt"><b>Lightning</b><span>Distant flashes &amp; thunder</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileTvAmbient" class="set-tile tc-film" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM19 16l.8 2 .2.2 2 .8-2 .8L19 22l-.8-2.2-2-.8 2-.8z"/></svg></span>
+            <span class="tile-txt"><b>TV Room Atmosphere</b><span>Dust motes &amp; lantern glow</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileLace" class="set-tile tc-lace" type="button" aria-pressed="false">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M3 8h18v4a3 3 0 0 1-3 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-3 0z"/></svg></span>
+            <span class="tile-txt"><b>Lace TV Cover</b><span>90s crochet cloth</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileZoom" class="set-tile tc-zoom" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></span>
+            <span class="tile-txt"><b>Slow Zoom</b><span>Breathing camera drift</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileFilm" class="set-tile tc-film" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 12h18"/></svg></span>
+            <span class="tile-txt"><b>Film Tone</b><span>Soft muted vintage grade</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileBgViz" class="set-tile tc-waves" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 4-3 5-1"/></svg></span>
+            <span class="tile-txt"><b>Stage Waves</b><span>Show visualizer on Radio</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileMic" class="set-tile tc-mic" type="button" aria-pressed="false">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+            <span class="tile-txt"><b>Mic Beat Sync</b><span>Local mic for real beats</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileWp" class="set-tile tc-wp" type="button" aria-pressed="false">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 15l-5-5-8 8"/></svg></span>
+            <span class="tile-txt"><b>Wallpaper</b><span id="tileWpSub">Classic night art</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileHowl" class="set-tile tc-howl" type="button">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18 7 7 0 0 1 0-18zm4 4l1 2-1 2"/></svg></span>
+            <span class="tile-txt"><b>Wolf Howl</b><span>Play distant howl</span></span>
+          </button>
+
+          <button id="tilePetals" class="set-tile tc-petals" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 4 7 0 10-4-3-3-7 0-10zm0 18c-3-3-4-7 0-10 4 3 3 7 0 10z"/></svg></span>
+            <span class="tile-txt"><b>Sakura Petals</b><span>Slow drifting motion</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileSfx" class="set-tile tc-sfx" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4"/></svg></span>
+            <span class="tile-txt"><b>Radio Static</b><span>Sound on dial tune</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileTvVid" class="set-tile tc-vid" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M10 10l5 2.5-5 2.5z"/></svg></span>
+            <span class="tile-txt"><b>TV Video</b><span>Show video in TV mode</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileScan" class="set-tile tc-crt" type="button" aria-pressed="true">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></span>
+            <span class="tile-txt"><b>TV Scanlines</b><span>Subtle retro CRT lines</span></span>
+            <i class="tile-dot"></i>
+          </button>
+
+          <button id="tileShuffle" class="set-tile tc-shuf" type="button" aria-pressed="false">
+            <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
+            <span class="tile-txt"><b>Shuffle</b><span>Randomize song order</span></span>
+            <i class="tile-dot"></i>
+          </button>
+        </div>
+
+        <div class="action-row">
+          <button id="actCatUpload" class="mini-btn accent" type="button">Swap Cat GIF/MP4</button>
+          <button id="actCatRemove" class="mini-btn" type="button" hidden>Default Cat</button>
+          <button id="actStrike" class="mini-btn amber" type="button">Test Lightning</button>
+          <button id="actOpenGuide" class="mini-btn amber" type="button">TV Guide</button>
+          <button id="actPass" class="mini-btn accent" type="button">Midnight Pass</button>
+          <button id="actShare" class="mini-btn" type="button">Share Link</button>
+          <button id="actBackup" class="mini-btn" type="button">Backup JSON</button>
+          <button id="actRestore" class="mini-btn" type="button">Restore JSON</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <input id="catFileInput" type="file" accept="image/gif,image/webp,image/png,video/mp4,video/webm" hidden>
+
+  <!-- Native-styled Install App Dialog (fallback when browser hasn't fired beforeinstallprompt yet) -->
+  <dialog id="installDialog">
+    <div class="modal-card">
+      <h2>Install app</h2>
+      <div class="install-preview-row">
+        <img src="assets/icon-192.png" alt="App icon">
+        <div>
+          <b>चिमणी · Nezuko’s Midnight Radio</b>
+          <small id="installHostLabel">Home Screen App</small>
+        </div>
+      </div>
+      <ul id="installGuideList" class="install-steps"></ul>
+      <div class="modal-btns">
+        <button id="installCancelBtn" class="btn-ghost" type="button">Cancel</button>
+        <button id="installOkBtn" class="btn-solid" type="button">Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="addDialog">
+    <form id="addForm" class="modal-card">
+      <h2>Add a YouTube Song</h2>
+      <p>Paste any YouTube or YouTube Music link. Song details fill in automatically when online.</p>
+      <div class="field"><label for="addUrl">YouTube Link or Video ID</label><input id="addUrl" required placeholder="https://www.youtube.com/watch?v=..."></div>
+      <div class="field"><label for="addTitle">Title (optional)</label><input id="addTitle" placeholder="Leave blank to fetch automatically"></div>
+      <div class="field"><label for="addArtist">Artist (optional)</label><input id="addArtist" placeholder="Optional"></div>
+      <div class="field"><label for="addTarget">Add to</label><select id="addTarget"></select></div>
+      <div class="modal-btns"><button id="addCancelBtn" class="btn-ghost" type="button">Cancel</button><button class="btn-solid" type="submit">Add Song</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="catDialog">
+    <form id="catForm" class="modal-card">
+      <h2>Swap Dancing Cats GIF / Video</h2>
+      <p>Replaces the tiny dancing trio on the Radio playbar with any looping GIF, WebP, or MP4.</p>
+      <div class="field">
+        <label for="catUrlInput">Direct GIF / Video URL (optional)</label>
+        <input id="catUrlInput" type="url" placeholder="https://.../dancing-cat.gif">
+      </div>
+      <div class="modal-btns" style="justify-content:space-between">
+        <button id="catPickFileBtn" class="btn-ghost" type="button">Choose File</button>
+        <div style="display:flex;gap:8px">
+          <button id="catCancelBtn" class="btn-ghost" type="button">Cancel</button>
+          <button class="btn-solid" type="submit">Apply URL</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="playlistDialog">
+    <form id="playlistForm" class="modal-card">
+      <h2 id="plModalTitle">New Playlist</h2>
+      <p>Saved privately on your device.</p>
+      <div class="field"><label for="plModalName">Playlist Name</label><input id="plModalName" required maxlength="48" placeholder="Late night favorites"></div>
+      <div class="modal-btns"><button id="plCancelBtn" class="btn-ghost" type="button">Cancel</button><button class="btn-solid" type="submit">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog">
+    <div class="modal-card">
+      <h2 id="confirmTitle">Confirm</h2>
+      <p id="confirmMsg"></p>
+      <div class="modal-btns"><button id="confirmCancelBtn" class="btn-ghost" type="button">Cancel</button><button id="confirmOkBtn" class="btn-danger" type="button">Delete</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="passDialog">
+    <div class="pass-card">
+      <div id="psTop" class="pass-top">FOR MAITHALI (चिमणी) · 89.4 MHz</div>
+      <div class="pass-brand">चिमणी</div>
+      <hr class="pass-hr">
+      <div class="pass-top" style="color:rgba(255,255,255,0.45)">NOW PLAYING</div>
+      <div id="psSong" class="pass-song">Midnight Session</div>
+      <div id="psArtist" class="pass-artist">Nezuko · Black Wolf · चिमणी</div>
+      <div class="pass-meta">
+        <div><small>Station</small><b id="psStation">90s Hindi</b></div>
+        <div><small>Mode</small><b id="psMode">Radio</b></div>
+        <div><small>Time</small><b id="psClock">07:11 AM</b></div>
+      </div>
+      <p class="pass-note">Somewhere between 2:37 AM and your favorite song.</p>
+    </div>
+    <div class="modal-btns" style="justify-content:stretch;margin-top:12px">
+      <button id="passShareBtn" class="btn-solid" type="button" style="flex:1">Share Pass</button>
+      <button id="passSaveBtn" class="btn-ghost" type="button" style="flex:1">Save Image</button>
+      <button id="passCloseBtn" class="btn-ghost" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- Authentic Walnut & Brass नेझुको TELEVISION Programme Guide -->
+  <dialog id="tvGuideDialog" class="tv-guide-dialog" aria-labelledby="tvGuideTitle">
+    <div class="tv-guide-head">
+      <div>
+        <small>नेझुको TELEVISION · INDIA-FIRST PROGRAMME GUIDE</small>
+        <h2 id="tvGuideTitle">Tonight’s Broadcast</h2>
+        <p id="tvGuideSub">Choose a channel, save favourites, and tune in.</p>
+      </div>
+      <button id="tvGuideClose" class="tv-guide-close" type="button" aria-label="Close TV guide">×</button>
+    </div>
+
+    <div class="tv-guide-toolbar">
+      <div id="tvGuideCats" class="pill-scroll tv-guide-cats" role="tablist" aria-label="TV guide categories"></div>
+      <div class="tv-guide-quick"><button id="tvGuideSurpriseBtn" class="mini-btn amber" type="button">Surprise Me</button></div>
+    </div>
+
+    <div class="tv-guide-scroll">
+      <div id="tvGuideList" class="tv-guide-list"></div>
+
+    </div>
+
+  </dialog>
+
+
+  <script src="config/tracks.config.js"></script>
+  <script src="config/tv-channels.config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/pass.js"></script>
+  <script src="js/tv-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
